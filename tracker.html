@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mula</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💸</text></svg>">
+</head>
+<body>
+  <main class="app">
+    <section class="card">
+      <div class="row">
+        <span class="muted" id="cycleLabel"></span>
+        <span class="muted" id="resolvedLabel"></span>
+      </div>
+      <div class="big" id="leftToday">$0.00</div>
+      <div class="row muted">
+        <span id="startLimit">Start of day: $0.00</span>
+        <span id="tomorrowNow">Tomorrow: $0.00</span>
+      </div>
+      <div class="row muted spacer">
+        <span id="paceLabel">Flat pace: $0.00/day</span>
+        <span id="vaultLabel">Vault: $0.00</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <input id="amount" type="text" inputmode="decimal" placeholder="Amount (e.g. 11.50)" />
+      <div class="grid2">
+        <select id="kind">
+          <option value="meal">meal</option>
+          <option value="snack_coffee">snack</option>
+          <option value="groceries">groceries</option>
+          <option value="other">other</option>
+        </select>
+        <input id="place" type="text" placeholder="Place (optional)" />
+      </div>
+      <div id="preview" class="preview">Type an amount to check tomorrow ($10.00/day floor).</div>
+      <div class="grid2">
+        <button class="primary" id="logBtn">Log Amount</button>
+        <button id="zeroBtn">Log: $0</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <strong>Cycle</strong>
+        <span class="muted" id="daysLeftLabel"></span>
+      </div>
+      <div class="cal" id="calendar"></div>
+    </section>
+
+    <section class="card">
+      <strong>Vault</strong>
+      <div class="grid2">
+        <input id="vaultAmt" type="text" inputmode="decimal" placeholder="Amount" />
+        <button id="lockBtn">Lock in vault</button>
+      </div>
+      <div class="grid2">
+        <input id="raidReason" type="text" placeholder="Reason to pull out" />
+        <button id="pullBtn">Pull out</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <strong>Today's entries</strong>
+      <div class="list" id="todayList"></div>
+    </section>
+
+    <section class="card">
+      <details>
+        <summary>Cycle setup</summary>
+        <div class="setup-grid">
+          <label>Start date <input id="startDate" type="date" /></label>
+          <label>End date <input id="endDate" type="date" /></label>
+          <label>Starting balance ($) <input id="allowance" type="text" inputmode="decimal" /></label>
+          <label>Fixed reserve ($) <input id="fixedReserve" type="text" inputmode="decimal" /></label>
+          <button class="primary" id="saveSetupBtn">Save setup</button>
+          <button id="resetBalanceBtn">Re-enter balance</button>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <script src="shared.js"></script>
+  <script src="tracker.js"></script>
+</body>
+</html>

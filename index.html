@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Start</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💸</text></svg>">
+</head>
+<body>
+  <main class="app">
+    <section class="card">
+      <div class="muted">Before you start</div>
+      <h1 class="title">Current balance</h1>
+      <p class="muted">Enter what you actually have right now in CAD. It divides across the days left in your cycle.</p>
+      <div class="setup-grid">
+        <label>Current balance ($)
+          <input id="currentBalance" type="text" inputmode="decimal" placeholder="e.g. 310.00" />
+        </label>
+        <label>Fixed reserve ($)
+          <input id="fixedReserve" type="text" inputmode="decimal" value="0.00" />
+        </label>
+        <label>Start date (usually today)
+          <input id="startDate" type="date" />
+        </label>
+        <label>Cycle end date
+          <input id="endDate" type="date" />
+        </label>
+        <div id="startError" class="muted error"></div>
+        <button class="primary" id="startBtn">Open tracker</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="shared.js"></script>
+  <script>
+    const state = loadState();
+    const today = localDay();
+    const monthEnd = localDay(new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0));
+
+    if (state.onboarded) {
+      window.location.replace("tracker.html");
+    }
+
+    $("startDate").value = today;
+    $("endDate").value = state.cycle.endDate >= today ? state.cycle.endDate : monthEnd;
+    $("fixedReserve").value = (state.cycle.fixedReserveCents / 100).toFixed(2);
+
+    $("startBtn").addEventListener("click", () => {
+      const balanceCents = toCents($("currentBalance").value);
+      const fixedReserveCents = toCents($("fixedReserve").value);
+      const startDate = $("startDate").value;
+      const endDate = $("endDate").value;
+
+      if (!Number.isFinite(balanceCents)) {
+        $("startError").textContent = "Enter a valid current balance.";
+        return;
+      }
+      if (!Number.isFinite(fixedReserveCents)) {
+        $("startError").textContent = "Enter a valid fixed reserve (0 if none).";
+        return;
+      }
+      if (!startDate || !endDate || startDate > endDate) {
+        $("startError").textContent = "End date must be on or after start date.";
+        return;
+      }
+
+      saveState({
+        onboarded: true,
+        cycle: {
+          startDate,
+          endDate,
+          allowanceCents: balanceCents,
+          fixedReserveCents
+        },
+        expenses: [],
+        vaultMoves: [],
+        checkedInDays: []
+      });
+
+      window.location.href = "tracker.html";
+    });
+  </script>
+</body>
+</html>
